@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Bookings - RITCO</title>
+  <script src="https://cdn.tailwindcss.com"></script><script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="../../assets/css/styles.css">
+</head>
+<body><div class="app-shell flex"><div data-shell></div>
+  <main class="mx-auto w-full max-w-6xl px-4 py-8">
+    <h1 class="text-3xl font-black">My bookings</h1><p class="mt-2 text-slate-600">Confirmed tickets linked to your passenger profile.</p>
+    <section class="surface table-shell mt-6 rounded-lg"><table><thead><tr><th>Ticket</th><th>Route</th><th>Seat</th><th>Date</th><th>Status</th></tr></thead><tbody data-bookings-table></tbody></table></section>
+  </main>
+</div><script src="../../assets/js/api.js"></script><script src="../../assets/js/passenger.js"></script><script src="../../assets/js/app.js"></script><script>document.addEventListener("DOMContentLoaded", renderPassengerBookings);</script></body>
+</html>

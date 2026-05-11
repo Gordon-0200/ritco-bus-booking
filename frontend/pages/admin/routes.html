@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Routes - RITCO</title>
+  <script src="https://cdn.tailwindcss.com"></script><script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="../../assets/css/styles.css">
+</head>
+<body><div class="app-shell flex"><div data-shell></div>
+  <main class="mx-auto w-full max-w-6xl px-4 py-8">
+    <h1 class="text-3xl font-black">Manage routes</h1><p class="mt-2 text-slate-600">RITCO route groups organized for schedule creation.</p>
+    <section class="mt-6 grid gap-5 lg:grid-cols-[360px_1fr]">
+      <form data-route-form class="surface rounded-lg p-5">
+        <h2 class="text-xl font-black">Add route</h2>
+        <label class="mt-4 grid gap-2 text-sm font-bold">Route name <input class="form-field" name="routeName" placeholder="Kigali to Musanze" required></label>
+        <label class="mt-4 grid gap-2 text-sm font-bold">Group <input class="form-field" name="routeGroup" placeholder="Northern Province"></label>
+        <label class="mt-4 grid gap-2 text-sm font-bold">Origin <input class="form-field" name="origin" placeholder="Kigali" required></label>
+        <label class="mt-4 grid gap-2 text-sm font-bold">Destination <input class="form-field" name="destination" placeholder="Musanze" required></label>
+        <label class="mt-4 grid gap-2 text-sm font-bold">Distance (km) <input class="form-field" name="distance" type="number" min="1" step="0.01" placeholder="111"></label>
+        <button class="btn-primary mt-5 w-full rounded-md px-4 py-3 font-black">Save route</button>
+      </form>
+      <section class="surface table-shell rounded-lg"><table><thead><tr><th>Route</th><th>Group</th><th>Origin</th><th>Destination</th><th>Distance</th></tr></thead><tbody data-admin-route-table></tbody></table></section>
+    </section>
+  </main>
+</div><script src="../../assets/js/api.js"></script><script src="../../assets/js/admin.js"></script><script src="../../assets/js/app.js"></script><script>document.addEventListener("DOMContentLoaded", renderAdminRoutes);</script></body>
+</html>

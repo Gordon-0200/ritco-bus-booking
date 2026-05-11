@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - RITCO</title>
+  <script src="https://cdn.tailwindcss.com"></script><script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="../../assets/css/styles.css">
+</head>
+<body><div class="app-shell flex"><div data-shell></div>
+  <main class="mx-auto w-full max-w-6xl px-4 py-8">
+    <section class="hero-panel rounded-lg p-8"><p class="font-black uppercase text-yellow-300">RITCO Operator Console</p><h1 class="mt-2 text-4xl font-black">Transport operations overview</h1><p class="mt-3 text-green-50">Monitor buses, routes, schedules, bookings, and recent system activity.</p></section>
+    <section class="mt-6 grid gap-4 md:grid-cols-4">
+      <article class="surface stat-tile rounded-lg p-5"><p class="text-sm text-slate-500">Buses</p><strong class="text-3xl" data-admin-buses></strong></article>
+      <article class="surface stat-tile rounded-lg p-5"><p class="text-sm text-slate-500">Routes</p><strong class="text-3xl" data-admin-routes></strong></article>
+      <article class="surface stat-tile rounded-lg p-5"><p class="text-sm text-slate-500">Schedules</p><strong class="text-3xl" data-admin-schedules></strong></article>
+      <article class="surface stat-tile rounded-lg p-5"><p class="text-sm text-slate-500">Bookings</p><strong class="text-3xl" data-admin-bookings></strong></article>
+    </section>
+    <section class="surface mt-6 rounded-lg p-6"><h2 class="text-xl font-black">Recent activity</h2><ul class="mt-4" data-activity></ul></section>
+  </main>
+</div><script src="../../assets/js/api.js"></script><script src="../../assets/js/admin.js"></script><script src="../../assets/js/app.js"></script><script>document.addEventListener("DOMContentLoaded", initAdminDashboard);</script></body>
+</html>

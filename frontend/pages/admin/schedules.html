@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Schedules - RITCO</title>
+  <script src="https://cdn.tailwindcss.com"></script><script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="../../assets/css/styles.css">
+</head>
+<body><div class="app-shell flex"><div data-shell></div>
+  <main class="mx-auto w-full max-w-6xl px-4 py-8">
+    <h1 class="text-3xl font-black">Manage schedules</h1>
+    <section class="mt-6 grid gap-5 lg:grid-cols-[360px_1fr]">
+      <form data-schedule-form class="surface rounded-lg p-5">
+        <h2 class="text-xl font-black">Create schedule</h2>
+        <label class="mt-4 grid gap-2 text-sm font-bold">Route <select class="form-field" name="routeId"></select></label>
+        <label class="mt-4 grid gap-2 text-sm font-bold">Bus <select class="form-field" name="busId"></select></label>
+        <label class="mt-4 grid gap-2 text-sm font-bold">Date <input class="form-field" name="date" type="date" required></label>
+        <div class="mt-4 grid grid-cols-2 gap-3"><label class="grid gap-2 text-sm font-bold">Departure <input class="form-field" name="departure" type="time" value="09:00" required></label><label class="grid gap-2 text-sm font-bold">Arrival <input class="form-field" name="arrival" type="time" value="12:00" required></label></div>
+        <label class="mt-4 grid gap-2 text-sm font-bold">Price <input class="form-field" name="price" type="number" value="4500" required></label>
+        <button class="btn-primary mt-5 w-full rounded-md px-4 py-3 font-black">Create schedule</button>
+      </form>
+      <section class="surface table-shell rounded-lg"><table><thead><tr><th>ID</th><th>Route</th><th>Bus</th><th>Date</th><th>Departure</th><th>Price</th></tr></thead><tbody data-admin-schedule-table></tbody></table></section>
+    </section>
+  </main>
+</div><script src="../../assets/js/api.js"></script><script src="../../assets/js/admin.js"></script><script src="../../assets/js/app.js"></script><script>document.addEventListener("DOMContentLoaded", renderAdminSchedules);</script></body>
+</html>

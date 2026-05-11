@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search Buses - RITCO</title>
+  <script src="https://cdn.tailwindcss.com"></script><script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="../../assets/css/styles.css">
+</head>
+<body><div class="app-shell flex"><div data-shell></div>
+  <main class="mx-auto w-full max-w-6xl px-4 py-8">
+    <h1 class="text-3xl font-black">Search available buses</h1><p class="mt-2 text-slate-600">Choose a RITCO route and travel date.</p>
+    <form data-search-form class="surface mt-6 grid gap-4 rounded-lg p-5 md:grid-cols-[1fr_220px_auto]">
+      <label class="grid gap-2 text-sm font-bold">Route <select class="form-field" name="route"></select></label>
+      <label class="grid gap-2 text-sm font-bold">Date <input class="form-field" name="date" type="date"></label>
+      <button class="btn-primary self-end rounded-md px-5 py-3 font-black">Search</button>
+    </form>
+    <section class="mt-6 grid gap-4" data-search-results></section>
+  </main>
+</div><script src="../../assets/js/api.js"></script><script src="../../assets/js/passenger.js"></script><script src="../../assets/js/app.js"></script><script>document.addEventListener("DOMContentLoaded", renderSearch);</script></body>
+</html>

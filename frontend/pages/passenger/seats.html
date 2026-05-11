@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Select Seat - RITCO</title>
+  <script src="https://cdn.tailwindcss.com"></script><script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="../../assets/css/styles.css">
+</head>
+<body><div class="app-shell flex"><div data-shell></div>
+  <main class="mx-auto w-full max-w-6xl px-4 py-8">
+    <h1 class="text-3xl font-black">Select your seat</h1><p class="mt-2 text-slate-600" data-seat-trip></p>
+    <section class="mt-6 grid gap-5 lg:grid-cols-[1fr_320px]">
+      <article class="surface rounded-lg p-6">
+        <div class="mb-5 rounded-md bg-green-900 py-3 text-center font-black text-white">Driver / Front</div>
+        <div class="grid gap-2" data-seat-map></div>
+      </article>
+      <aside class="surface rounded-lg p-6">
+        <h2 class="text-xl font-black">Booking summary</h2>
+        <div class="mt-5 space-y-3 text-sm"><p class="flex justify-between"><span>Selected seat</span><strong data-selected-seat>None</strong></p><p class="flex justify-between"><span>Fare</span><strong data-seat-price></strong></p></div>
+        <button class="btn-primary mt-6 w-full rounded-md px-4 py-3 font-black" data-confirm-seat>Confirm Booking</button>
+        <div class="mt-5 flex flex-wrap gap-2 text-xs"><span class="badge badge-green">Available</span><span class="badge badge-yellow">Selected</span><span class="badge bg-red-100 text-red-700">Booked</span></div>
+      </aside>
+    </section>
+  </main>
+</div><script src="../../assets/js/api.js"></script><script src="../../assets/js/passenger.js"></script><script src="../../assets/js/app.js"></script><script>document.addEventListener("DOMContentLoaded", renderSeats);</script></body>
+</html>

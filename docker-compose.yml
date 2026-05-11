@@ -1,0 +1,55 @@
+services:
+  db:
+    image: mysql:8.4
+    container_name: ritco-db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ritco_bus_booking_db
+      MYSQL_USER: ritco
+      MYSQL_PASSWORD: ritco123
+      MYSQL_ROOT_PASSWORD: rootpass
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./database/xampp_setup.sql:/docker-entrypoint-initdb.d/001-xampp_setup.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uritco", "-pritco123"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+  backend:
+    image: ritco-backend:latest
+    build:
+      context: ./backend
+    container_name: ritco-backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:mysql://db:3306/ritco_bus_booking_db?createDatabaseIfNotExist=true
+      DB_USERNAME: ritco
+      DB_PASSWORD: ritco123
+      SERVER_PORT: 8080
+    ports:
+      - "8080:8080"
+
+  frontend:
+    image: ritco-frontend:latest
+    build:
+      context: ./frontend
+    container_name: ritco-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    environment:
+      PORT: 8081
+      BACKEND_URL: http://backend:8080
+    ports:
+      - "8081:8081"
+
+volumes:
+  mysql-data:

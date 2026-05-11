@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Buses - RITCO</title>
+  <script src="https://cdn.tailwindcss.com"></script><script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="../../assets/css/styles.css">
+</head>
+<body><div class="app-shell flex"><div data-shell></div>
+  <main class="mx-auto w-full max-w-6xl px-4 py-8">
+    <h1 class="text-3xl font-black">Manage buses</h1>
+    <section class="mt-6 grid gap-5 lg:grid-cols-[360px_1fr]">
+      <form data-bus-form class="surface rounded-lg p-5">
+        <h2 class="text-xl font-black">Add bus</h2>
+        <label class="mt-4 grid gap-2 text-sm font-bold">Plate <input class="form-field" name="plate" placeholder="RITCO 410" required></label>
+        <label class="mt-4 grid gap-2 text-sm font-bold">Model <input class="form-field" name="model" placeholder="Yutong Intercity" required></label>
+        <label class="mt-4 grid gap-2 text-sm font-bold">Capacity <input class="form-field" name="capacity" type="number" value="49" required></label>
+        <label class="mt-4 grid gap-2 text-sm font-bold">Status <select class="form-field" name="status"><option>Active</option><option>Maintenance</option></select></label>
+        <button class="btn-primary mt-5 w-full rounded-md px-4 py-3 font-black">Save bus</button>
+      </form>
+      <section class="surface table-shell rounded-lg"><table><thead><tr><th>Plate</th><th>Model</th><th>Capacity</th><th>Status</th></tr></thead><tbody data-admin-bus-table></tbody></table></section>
+    </section>
+  </main>
+</div><script src="../../assets/js/api.js"></script><script src="../../assets/js/admin.js"></script><script src="../../assets/js/app.js"></script><script>document.addEventListener("DOMContentLoaded", renderAdminBuses);</script></body>
+</html>

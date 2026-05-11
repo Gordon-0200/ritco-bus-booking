@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Passenger Dashboard - RITCO</title>
+  <script src="https://cdn.tailwindcss.com"></script><script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="../../assets/css/styles.css">
+</head>
+<body><div class="app-shell flex"><div data-shell></div>
+  <main class="mx-auto w-full max-w-6xl px-4 py-8">
+    <section class="hero-panel rounded-lg p-8"><p class="font-black uppercase text-yellow-300">Passenger Portal</p><h1 class="mt-2 text-4xl font-black">Hello, <span data-passenger-name></span></h1><p class="mt-3 text-green-50">Search RITCO routes, select available seats, and manage your bookings.</p></section>
+    <section class="mt-6 grid gap-4 md:grid-cols-3">
+      <article class="surface stat-tile rounded-lg p-5"><p class="text-sm text-slate-500">My bookings</p><strong class="text-3xl" data-booking-count></strong></article>
+      <article class="surface stat-tile rounded-lg p-5"><p class="text-sm text-slate-500">RITCO routes</p><strong class="text-3xl" data-route-count></strong></article>
+      <article class="surface stat-tile rounded-lg p-5"><p class="text-sm text-slate-500">Open schedules</p><strong class="text-3xl" data-open-schedules></strong></article>
+    </section>
+    <section class="mt-6 grid gap-4 md:grid-cols-[1fr_0.8fr]">
+      <article class="surface rounded-lg p-6" data-next-trip></article>
+      <article class="surface rounded-lg p-6"><h2 class="text-xl font-black">Quick booking</h2><p class="mt-2 text-slate-600">Find buses by route and travel date.</p><a class="btn-primary mt-5 inline-flex rounded-md px-4 py-3 font-bold" href="search.html">Search Buses</a></article>
+    </section>
+  </main>
+</div><script src="../../assets/js/api.js"></script><script src="../../assets/js/passenger.js"></script><script src="../../assets/js/app.js"></script><script>document.addEventListener("DOMContentLoaded", initPassengerDashboard);</script></body>
+</html>

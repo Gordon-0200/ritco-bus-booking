@@ -1,0 +1,1 @@
+-- Intentionally empty. The application reads and writes real records from MySQL.
